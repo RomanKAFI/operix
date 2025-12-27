@@ -1,0 +1,56 @@
+### Login
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@operix.local",
+  "password": "admin123"
+}
+
+
+### Refresh
+POST http://localhost:8080/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbkBvcGVyaXgubG9jYWwiLCJpZCI6MSwicm9sZXMiOlsiQURNSU4iXSwidHlwZSI6InJlZnJlc2giLCJpYXQiOjE3NjUyMzk4NTgsImV4cCI6MTc2NTg0NDY1OH0.kxLFwr7P1yGts4Pi_WWlHeslewfgctVyelOFvSKwUfQ"
+}
+
+
+### Get users with JWT
+GET http://localhost:8080/api/users
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbkBvcGVyaXgubG9jYWwiLCJpZCI6MSwicm9sZXMiOlsiQURNSU4iXSwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTc2NTIzOTg1OCwiZXhwIjoxNzY1MjQwNzU4fQ._U0sK70nJvogBiqcpDHJfJAyblxdT4qtImnIdqMYYM0
+
+
+
+### Create task
+POST http://localhost:8080/api/tasks
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbkBvcGVyaXgubG9jYWwiLCJpZCI6MSwicm9sZXMiOlsiQURNSU4iXSwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTc2NTI0NjY5MSwiZXhwIjoxNzY1MjQ3NTkxfQ.Oxj0zEjgbP0FV2yKCvafNT5cXzWvTfHQk_UdNDOMFqc
+
+{
+  "title": "My first task",
+  "description": "This is my first Operix task",
+  "status": "NEW"
+}
+
+
+### Get tasks
+GET http://localhost:8080/api/tasks
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbkBvcGVyaXgubG9jYWwiLCJpZCI6MSwicm9sZXMiOlsiQURNSU4iXSwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTc2NTI0NjIxOCwiZXhwIjoxNzY1MjQ3MTE4fQ.pXYmnkqyv6VisQcRWTJowbr_1raAcz4XLTCfR_guTcg
+
+
+### Update task
+PUT http://localhost:8080/api/tasks/1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbkBvcGVyaXgubG9jYWwiLCJpZCI6MSwicm9sZXMiOlsiQURNSU4iXSwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTc2NTI0NjY5MSwiZXhwIjoxNzY1MjQ3NTkxfQ.Oxj0zEjgbP0FV2yKCvafNT5cXzWvTfHQk_UdNDOMFqc
+
+{
+  "title": "My first task (updated)",
+  "description": "Updated description",
+  "status": "IN_PROGRESS"
+}
+
+### Delete task
+DELETE http://localhost:8080/api/tasks/1
+Authorization: Bearer ВСТАВЬ_СЮДА_ACCESS_TOKEN
